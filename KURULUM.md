@@ -1,6 +1,6 @@
 # Kart Defteri Binder: Firebase kurulumu
 
-Bu rehber, Kart Defteri'ni Firebase üzerinde yayınlamak içindir. Bu sürümde giriş Google hesabıyla yapılır, kartlar Cloud Firestore'da saklanır ve site `https://<proje-adın>.web.app` adresinde açılır. Sayfayı açmak için Claude hesabı gerekmez.
+Bu rehber, Kart Defteri'ni Firebase üzerinde yayınlamak içindir. Bu sürümde giriş Google hesabıyla yapılır, kartlar Cloud Firestore'da saklanır ve site `https://kart-3d15a.web.app` adresinde açılır. Sayfayı açmak için Claude hesabı gerekmez.
 
 claude.ai artifact sürümü bundan etkilenmez. Aynı `index.html` claude.ai'da açılınca claude.ai'nin veritabanını, Firebase sitesinde açılınca Firebase'i kullanır.
 
@@ -52,11 +52,7 @@ Google hesabınla giriş yap:
 firebase login
 ```
 
-Bu klasörü projene bağla (listeden projeni seç, takma ad olarak `default` yaz):
-
-```bash
-firebase use --add
-```
+Bu klasör `.firebaserc` dosyası sayesinde `kart-3d15a` projesine zaten bağlı.
 
 Siteyi ve güvenlik kurallarını yükle:
 
@@ -64,7 +60,7 @@ Siteyi ve güvenlik kurallarını yükle:
 firebase deploy
 ```
 
-İş bitince komut sitenin adresini yazar: `https://<proje-adın>.web.app`.
+İş bitince komut sitenin adresini yazar: `https://kart-3d15a.web.app`.
 
 ## Sonra
 

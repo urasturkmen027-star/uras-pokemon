@@ -375,6 +375,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bl)}
     <div id="lp2w" class="hide"><label for="lp2">Şifre (tekrar)</label><input id="lp2" type="password"></div>
     <div class="err" id="lerr"></div><button class="btn" id="lgo" style="width:100%;margin-top:8px">Giriş Yap</button>
     <button class="btn ghost hide" id="lback" style="width:100%;margin-top:10px">← Claude hesabımla gir</button></div>
+    <div id="aFb" class="hide"><p class="sub" style="margin-top:0">Google hesabınla giriş yap; kartların her cihazda karşına çıksın.</p><button class="btn" id="fbIn" type="button" style="width:100%">🔑 Google ile giriş yap</button><div class="err" id="fbErr" role="alert"></div><button class="btn ghost" id="fbLocal" type="button" style="width:100%;margin-top:6px">Bu cihazda yerel hesapla devam et</button></div>
     <div id="aNo" class="hide"><p class="sub" id="noMsg" style="margin-top:0"></p><button class="btn" id="retry" style="width:100%">Tekrar dene</button></div>
     <div class="note" id="lnote">Kartların hesabına özel saklanır. Başka hesaplar göremez, aynı hesapla her cihazda karşına çıkar.</div>
     <div class="note"><a href="#" class="kvlink">Gizlilik ve Aydınlatma Metni</a></div>
@@ -459,7 +460,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bl)}
   <p><b>Veri sorumlusu:</b> <span id="kvS"></span><br><b>İletişim:</b> <span id="kvE"></span></p>
   <p><b>İşlenen veriler:</b> kullanıcı (antrenör) adı, isteğe bağlı profil fotoğrafı, eklediğin kart bilgileri (ad, numara, adet, not, fiyat, kart fotoğrafı, derecelendirme) ve yerel hesaplarda şifrenin tuzlanmış özeti. Reklam, analiz veya takip amaçlı veri toplanmaz.</p>
   <p><b>Amaç ve hukuki sebep:</b> Koleksiyonunu saklama ve gösterme hizmetinin sunulması (KVKK m.5/2-c, hizmetin ifası). Yapay zekâ özellikleri yalnızca senin açık rızanla çalışır (m.5/1).</p>
-  <p><b>Nerede saklanır:</b> Yerel kullanımda veriler cihazının tarayıcı depolamasında kalır, bize ulaşmaz; sayfa bu depolamayı hesabını, kartlarını, son görünümü ve yedek hatırlatmasını hatırlamak için kullanır (zorunlu/işlevsel, çerez veya takip yoktur). Claude.ai üzerindeki sürümde hesap ve kartların claude.ai altyapısında, yurt dışında tutulur. Sen silene kadar saklanır.</p>
+  <p><b>Nerede saklanır:</b> Yerel kullanımda veriler cihazının tarayıcı depolamasında kalır, bize ulaşmaz; sayfa bu depolamayı hesabını, kartlarını, son görünümü ve yedek hatırlatmasını hatırlamak için kullanır (zorunlu/işlevsel, çerez veya takip yoktur). Claude.ai üzerindeki sürümde hesap ve kartların claude.ai altyapısında, yurt dışında tutulur. Firebase üzerindeki sürümde giriş Google hesabınla yapılır; hesap ve kartların Google Firebase (Cloud Firestore) altyapısında, yurt dışında tutulur ve yalnızca senin hesabınla okunabilir. Sen silene kadar saklanır.</p>
   <p><b>Aktarım:</b> Yapay zekâ özelliklerini (Kart Okut, Kart Asistanı) kullanır ve açık rıza verirsen, gönderdiğin fotoğraf, sorular ve koleksiyon özeti Google (Gemini) sunucularına, yani yurt dışına aktarılır. Rıza vermezsen bu özellikler kapalı kalır ve hiçbir şey aktarılmaz. Verilerin satılmaz veya reklam için paylaşılmaz. Claude.ai üzerindeki sürümde Gemini kullanılmaz: yapay zekâ özellikleri claude.ai üzerinden Claude (Anthropic) ile çalışır, ilk kullanımda claude.ai senden izin ister ve gönderdiğin fotoğraf, sorular ve koleksiyon özeti bu yolla işlenir.</p>
   <p><b>Hakların (m.11):</b> Verinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme/yok etme, işlemenin üçüncü kişilere bildirilmesini isteme, itiraz etme ve zararın giderilmesini talep etme. Uygulama içinden <b>⚙️ Ayarlar › Verilerim</b> bölümünden verilerini indirebilir veya silebilirsin; diğer başvurular için yukarıdaki iletişim adresine yazabilirsin.</p>
   <p><b>Rızanı geri çekme:</b> ⚙️ Ayarlar’daki rıza kutusunun işaretini kaldırıp kaydedersen yapay zekâ kapanır.</p>
@@ -501,6 +502,10 @@ const $=id=>document.getElementById(id);
 // SİTE SAHİBİ İÇİN: Gizlilik metninde görünecek veri sorumlusu adı ve iletişim e-postası.
 const KVKK_SORUMLU="";
 const KVKK_EPOSTA="";
+// SİTE SAHİBİ İÇİN: Firebase konsolundaki web uygulaması yapılandırmasını buraya yapıştır (Proje ayarları › Genel › Uygulamalarınız › SDK kurulumu › Yapılandırma).
+// Boş (null) bırakılırsa sayfa claude.ai dışında yerel modda çalışır. Bu bilgiler gizli değildir; erişimi firestore.rules korur.
+const FIREBASE_CONFIG=null;
+const FIREBASE_SDK="13.5.0";
 const MASCOT="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%233b4cca%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2240%22%20width%3D%2284%22%20height%3D%22120%22%20rx%3D%2212%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M100%2070l9%2019%2021%203-15%2015%204%2021-19-10-19%2010%204-21-15-15%2021-3z%22%20fill%3D%22%23ffcb05%22%2F%3E%3C%2Fsvg%3E";
 document.querySelectorAll(".gimg").forEach(i=>i.src=MASCOT);
 $("start").onclick=()=>$("intro").classList.add("out");
@@ -510,13 +515,14 @@ const RAR={common:0,uncommon:1,rare:2,epic:3,legend:4};
 const RN={common:"● Common",uncommon:"◆ Uncommon",rare:"★ Rare",epic:"★ Holo / Ultra",legend:"✦ Secret / Özel"};
 const TC={"Ateş":"#e8552b","Su":"#3b8fe0","Çimen":"#4caf50","Elektrik":"#d59a00","Psişik":"#c2559e","Dövüş":"#b5562f","Karanlık":"#4a4553","Metal":"#7f8c9a","Ejderha":"#5a53c9","Renksiz":"#8d8577","Peri":"#e58ac0","Trainer":"#2f7d7d","Energy":"#6b6b6b"};
 let cards=[],editId=null,tmpImg="",db=null,usr=null,uid=null,col=null,unsub=null,profile=null;
-let localMode=false;const AS=["aState","aReg","aIn","aNo","aLocal"];
+let localMode=false;const AS=["aState","aReg","aIn","aNo","aLocal","aFb"];
 function show(id){AS.forEach(a=>$(a).classList.toggle("hide",a!==id))}
 function fail(m){$("noMsg").textContent=m;show("aNo")}
 async function boot(){
   show("aState");$("err").textContent="";
   const timer=setTimeout(()=>fail("Bağlantı kurulamadı. Claude hesabınla giriş yaptığından emin olup tekrar dene."),12000);
   try{
+    if(typeof claude==="undefined"&&FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey){clearTimeout(timer);return fbBoot()}
     if(typeof claude==="undefined"){clearTimeout(timer);localMode=true;$("lnote").textContent="Yerel mod: kartlar sadece bu tarayıcıda saklanır, başka cihazda görünmez. “Yedekle” ile dosya alabilirsin.";return show("aLocal")}
     claude.use("sample").then(x=>{smp=x;refreshAI()},()=>{});
     db=await claude.use("db");usr=await claude.use("user");
@@ -674,7 +680,7 @@ async function lAuth(){
 }
 $("lgo").onclick=lAuth;["lu","lp","lp2"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")lAuth()}));
 const NOTE0=$("lnote").textContent;
-$("other").onclick=()=>{localMode=true;$("lback").classList.remove("hide");$("lnote").textContent="Bu hesaplar sadece bu tarayıcıda saklanır, başka cihazda görünmez.";lSet("in");show("aLocal")};
+$("other").onclick=async()=>{if(fbMode){try{await fb.au.signOut(fb.auth)}catch(e){}$("fbErr").textContent="";return show("aFb")}localMode=true;$("lback").classList.remove("hide");$("lnote").textContent="Bu hesaplar sadece bu tarayıcıda saklanır, başka cihazda görünmez.";lSet("in");show("aLocal")};
 $("lback").onclick=()=>{localMode=false;$("lback").classList.add("hide");$("lnote").textContent=NOTE0;boot()};
 function sayHello(){$("hello").textContent="Hoş geldin, "+profile.nick+"!";$("hAv").src=profile.photo||MASCOT;show("aIn")}
 function fit(file,n){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=n;c.getContext("2d").drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,n,n);ok(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(file)})}
@@ -822,7 +828,7 @@ document.addEventListener("keydown",e=>{const t=e.target;if((t&&/^(INPUT|TEXTARE
 function pullQty(dq){const c=cards.find(x=>x.id===pullId);if(!c)return;const q=Math.max(1,(c.qty||1)+dq),{id,...data}=c;data.qty=q;
   col.doc(c.id).set(data).then(()=>{c.qty=q;document.querySelectorAll("#pi .prow").forEach(r=>{if(r.firstChild.textContent==="Adet")r.lastChild.textContent="×"+q})}).catch(()=>toast("Güncellenemedi, bağlantını kontrol et"))}
 $("bk").addEventListener("click",()=>{try{localStorage.setItem("kd_lastbk",String(Date.now()))}catch(e){}});
-function bkRemind(){if(typeof claude!=="undefined"||!cards.length)return;let t=0;try{t=+localStorage.getItem("kd_lastbk")||0}catch(e){}if(Date.now()-t>14*864e5)toast("Kartlarını yedeklemeyi unutma","Yedekle",()=>$("bk").click())}
+function bkRemind(){if(typeof claude!=="undefined"||fbMode||!cards.length)return;let t=0;try{t=+localStorage.getItem("kd_lastbk")||0}catch(e){}if(Date.now()-t>14*864e5)toast("Kartlarını yedeklemeyi unutma","Yedekle",()=>$("bk").click())}
 window.addEventListener("error",()=>toast("Bir şey ters gitti; sayfayı yenilemeyi dene."));
 const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
 let gk="";try{localStorage.removeItem("kd_gkey")}catch(e){}
@@ -1088,6 +1094,32 @@ async function trImg(){toast("Görsel hazırlanıyor…");let b;try{try{b=await 
 async function trShare(){const text=tradeText(trW);try{const b=await trCanvas(),f=new File([b],"takas-listem.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text,title:"Takas listem"});else await navigator.share({text,title:"Takas listem"})}catch(e){if(e&&e.name!=="AbortError")copyTxt(text,"Paylaşılamadı; metin kopyalandı")}}
 
+
+/* ---- Firebase: Google ile giriş + Cloud Firestore ---- */
+let fb=null,fbMode=false,fbUnsub=null;
+const fbClean=d=>JSON.parse(JSON.stringify(d));
+async function fbLoad(){if(fb)return fb;const B="https://www.gstatic.com/firebasejs/"+FIREBASE_SDK+"/";
+  const [A,Au,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+  const app=A.initializeApp(FIREBASE_CONFIG);fb={au:Au,auth:Au.getAuth(app),fs:F,db:F.getFirestore(app)};return fb}
+function fbCol(u){const F=fb.fs,c=F.collection(fb.db,"users",u,"items");
+  return{doc:id=>{const r=F.doc(c,id);return{get:async()=>{const x=await F.getDoc(r);return{exists:x.exists(),data:()=>x.data()}},set:d=>F.setDoc(r,fbClean(d)),delete:()=>F.deleteDoc(r)}},
+    onSnapshot(cb,err){return F.onSnapshot(c,x=>cb({metadata:{fromCache:x.metadata.fromCache},docs:x.docs.map(d=>({id:d.id,exists:true,data:()=>d.data()}))}),err)}}}
+async function fbBoot(){show("aState");fbMode=true;localMode=false;
+  try{await fbLoad()}catch(e){console.error(e);fbMode=false;localMode=true;$("lnote").textContent="Firebase’e bağlanılamadı; yerel moddasın: kartlar sadece bu tarayıcıda saklanır.";return show("aLocal")}
+  $("lnote").textContent="Kartların Google hesabına bağlı saklanır; aynı hesapla her cihazda karşına çıkar. Başkaları göremez.";
+  if(fbUnsub)fbUnsub();
+  fbUnsub=fb.au.onAuthStateChanged(fb.auth,async u=>{if(!fbMode)return;
+    if(!u){if($("app").classList.contains("hide"))show("aFb");return}
+    if(!$("app").classList.contains("hide")&&uid===u.uid)return;
+    show("aState");uid=u.uid;col=fbCol(uid);
+    try{const p=await col.doc("profile").get();if(p.exists){profile=p.data();sayHello()}else{$("nick").value=String(u.displayName||"").slice(0,24);show("aReg")}}
+    catch(e){console.error(e);fail("Hesap bilgilerin okunamadı ("+String((e&&e.code)||"hata")+"). Tekrar dene.")}},e=>{console.error(e);show("aFb")})}
+$("fbIn").onclick=async()=>{$("fbErr").textContent="";const P=new fb.au.GoogleAuthProvider();
+  try{await fb.au.signInWithPopup(fb.auth,P)}
+  catch(e){const c=e&&e.code;if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
+    if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){try{await fb.au.signInWithRedirect(fb.auth,P);return}catch(x){}}
+    $("fbErr").textContent=c==="auth/unauthorized-domain"?"Bu adres Firebase’de yetkili değil (Authentication › Ayarlar › Yetkili alan adları).":"Giriş yapılamadı ("+String(c||"hata")+")."}};
+$("fbLocal").onclick=()=>{fbMode=false;localMode=true;$("lback").classList.remove("hide");$("lback").textContent="← Google ile giriş";$("lnote").textContent="Bu hesaplar sadece bu tarayıcıda saklanır, başka cihazda görünmez.";lSet("in");show("aLocal")};
 
 boot();
 </script>

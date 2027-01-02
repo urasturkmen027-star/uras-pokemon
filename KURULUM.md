@@ -64,6 +64,8 @@ firebase deploy
 
 ## Sonra
 
+- **iPhone'da uygulama gibi kullanmak:** Siteyi Safari'de aç, Paylaş düğmesine (kare ve yukarı ok) bas, **Ana Ekrana Ekle**'yi seç. Android'de Chrome menüsünden **Ana ekrana ekle**.
+
 - **Güncelleme:** `index.html` değiştikçe `firebase deploy`'u yeniden çalıştırman yeterli.
 - **Kendi alan adın:** Hosting'e kendi alan adını eklersen, onu **Authentication › Ayarlar › Yetkili alan adları** listesine de eklemelisin. Yoksa Google ile giriş çalışmaz. `web.app` ve `firebaseapp.com` adresleri bu listede zaten vardır.
 - **Yapay zekâ:** Firebase sitesinde 📷 Kart Okut ve 🤖 Kart Asistanı Google Gemini ile çalışır. Her kullanıcı kendi Gemini API anahtarını ⚙️ Ayarlar'dan girer.

@@ -7,6 +7,14 @@
 <meta name="claude:search" content="Kart Defteri Binder, koleksiyon kartları için dijital bir binder ve takip uygulamasıdır. Kartlarını fotoğraf, nadirlik, adet ve değerle kaydedersin; kartlar kitap gibi açılan bir binder’da ve derecelendirilmiş kartlar için bir kasada durur. İstek listesi, takas listesi, değer geçmişi grafiği, istatistikler ve rozetler vardır. Kart albümü, kart koleksiyonu takibi, binder uygulaması.">
 <meta name="description" content="Koleksiyon kartlarını binder’ında ve bilgisayarında düzenle, derecelendirilmiş kartlarını kasada sakla.">
 <meta name="theme-color" content="#3b4cca">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kart Defteri">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#f4efe6;--panel:#fffdf8;--ink:#1d1a16;--mut:#7a7164;--line:#e2d9c8;--gold:#d8322a;--gold2:#a11e18;--on:#fff;--sh:0 8px 30px rgba(60,40,10,.10);
@@ -222,6 +230,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bl)}
 .seg{display:inline-flex;border:2px solid var(--bl);border-radius:12px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:10px 13px;cursor:pointer;color:var(--ink);font-family:"Fredoka",sans-serif;font-size:.95rem}
 .seg button.on{background:#ffcb05;color:#16246b}
+.seg button i{font-style:normal}
 .casev{max-width:1040px;margin:0 auto}
 .cw{position:relative;perspective:2600px;min-height:540px}
 .foam{min-height:540px;border-radius:16px;padding:16px;background:radial-gradient(circle at 10px 10px,rgba(255,255,255,.07) 2px,transparent 3px) 0 0/20px 20px,linear-gradient(145deg,#15151b,#08080b);border:10px solid #1b1b21;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 40px #000}
@@ -287,6 +296,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bl)}
 .mut{color:var(--mut)}
 .pan ul{margin:0 0 12px;padding-left:20px;line-height:1.7}
 #dlg{z-index:96}#dlg textarea{margin-top:8px;font-size:.9rem}
+#vhit{touch-action:pan-y}
 #toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:94vw}
 .toast{background:#16246b;color:#fff;border:2px solid #ffcb05;border-radius:14px;padding:10px 16px;display:flex;gap:12px;align-items:center;animation:pop .35s both;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .toast button{background:#ffcb05;color:#16246b;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;font-family:inherit}
@@ -342,7 +352,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--bl)}
 .vtip{position:absolute;pointer-events:none;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem;line-height:1.35;box-shadow:var(--sh);white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));z-index:2}
 .vtab{max-height:280px;overflow:auto}.vtab table{width:100%;border-collapse:collapse;font-size:.9rem}
 .vtab th,.vtab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.vtab th:last-child,.vtab td:last-child{text-align:right}
-@media (max-width:760px){header.top{flex-wrap:wrap;gap:8px;padding:10px 14px}header.top h2{flex:1 1 100%;font-size:1.3rem}#who{flex:1 1 100%}.wrap{padding:16px}}
+@media (max-width:760px){
+header.top{position:relative;top:0;flex-wrap:wrap;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;backdrop-filter:none}
+header.top h2{flex:1 1 auto;font-size:1.15rem;min-width:0}header.top h2 .av{width:34px;height:34px}
+#who{flex:0 1 auto;font-size:.8rem!important;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header.top .btn.sm{padding:6px 9px;font-size:.8rem;border-width:2px;box-shadow:none}
+.wrap{padding:12px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+#seg{position:fixed;left:0;right:0;bottom:0;z-index:18;display:grid;grid-template-columns:repeat(6,1fr);max-width:none;border:0;border-top:2px solid var(--bl);border-radius:0;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));overflow:visible}
+#seg button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;font-size:.68rem;border-radius:10px;min-width:0;-webkit-tap-highlight-color:transparent}
+#seg button i{font-size:1.25rem;line-height:1}#seg button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#aiFab{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:1.45rem;right:12px}
+#toasts{bottom:calc(86px + env(safe-area-inset-bottom,0px))}.toast{font-size:.88rem;padding:8px 12px}
+input,select,textarea{font-size:16px!important}
+.modal{align-items:flex-end;padding:0!important}.modal>.box{width:100%!important;max-width:100%!important;border-radius:20px 20px 0 0!important;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,.slot{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (display-mode:standalone){body{overscroll-behavior-y:none}}
+
 @media (max-width:760px){.tgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}}
 </style>
 </head>
@@ -401,7 +428,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bl)}
       <select id="so"><option value="new">En yeni</option><option value="name">İsim (A-Z)</option><option value="rar">Nadirlik</option></select>
       <button class="btn ghost" id="pk">📦 Paket Ekle</button>
       <button class="btn ghost hide" id="scan">📷 Kart Okut</button>
-      <div class="seg" id="seg"><button data-v="book" class="on">📖 Binder</button><button data-v="case">🧰 Kasa</button><button data-v="list">▦ Liste</button><button data-v="wish">⭐ İstek</button><button data-v="trade">🔁 Takas</button><button data-v="stats">📊 İstatistik</button></div>
+      <div class="seg" id="seg"><button data-v="book" class="on"><i aria-hidden="true">📖</i> <span>Binder</span></button><button data-v="case"><i aria-hidden="true">🧰</i> <span>Kasa</span></button><button data-v="list"><i aria-hidden="true">▦</i> <span>Liste</span></button><button data-v="wish"><i aria-hidden="true">⭐</i> <span>İstek</span></button><button data-v="trade"><i aria-hidden="true">🔁</i> <span>Takas</span></button><button data-v="stats"><i aria-hidden="true">📊</i> <span>İstatistik</span></button></div>
       <button class="btn" id="add">+ Kart Ekle</button>
     </div>
     <div class="book" id="book">
@@ -522,8 +549,9 @@ async function boot(){
   show("aState");$("err").textContent="";
   const timer=setTimeout(()=>fail("Bağlantı kurulamadı. Claude hesabınla giriş yaptığından emin olup tekrar dene."),12000);
   try{
+    if(typeof claude==="undefined"){localMode=true;if(lResume()){clearTimeout(timer);if(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey){$("lback").classList.remove("hide");$("lback").textContent="← Google ile giriş"}return}localMode=false}
     if(typeof claude==="undefined"&&FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey){clearTimeout(timer);return fbBoot()}
-    if(typeof claude==="undefined"){clearTimeout(timer);localMode=true;$("lnote").textContent="Yerel mod: kartlar sadece bu tarayıcıda saklanır, başka cihazda görünmez. “Yedekle” ile dosya alabilirsin.";return show("aLocal")}
+    if(typeof claude==="undefined"){clearTimeout(timer);localMode=true;$("lnote").textContent="Yerel mod: kartlar sadece bu tarayıcıda saklanır, başka cihazda görünmez. “Yedekle” ile dosya alabilirsin.";if(lResume())return;return show("aLocal")}
     claude.use("sample").then(x=>{smp=x;refreshAI()},()=>{});
     db=await claude.use("db");usr=await claude.use("user");
     clearTimeout(timer);
@@ -533,7 +561,7 @@ async function boot(){
     if((await usr.can("data.write"))===false)return fail("Hesabında kayıt yetkisi yok. Sayfanın sahibinden “Katkıda bulunan” izni iste.");
     col=db.collection("data/users/"+uid);
     const p=await col.doc("profile").get();
-    if(p.exists){profile=p.data();sayHello()}else show("aReg");
+    if(p.exists){profile=p.data();enter()}else show("aReg");
   }catch(e){clearTimeout(timer);console.error(e);fail("Bir sorun oluştu ("+String((e&&(e.code||e.name))||"hata")+": "+String((e&&e.message)||e).slice(0,90)+"). Tekrar dene.")}
 }
 $("goReg").onclick=async()=>{
@@ -553,7 +581,10 @@ function enter(){
   if(unsub)unsub();
   unsub=col.onSnapshot(snap=>{const all=snap.docs.filter(d=>d.id!=="profile").map(d=>({...d.data(),id:d.id}));cards=all.filter(d=>!META.has(d.id)&&!d.kind);wishes=all.filter(d=>d.kind==="wish");const v=all.find(d=>d.id==="valhist");vhist=(v&&v.d&&typeof v.d==="object")?v.d:{};snapN++;if(snapN===1)setTimeout(bkRemind,2500);if(!(snap.metadata&&snap.metadata.fromCache))trackValue();render()},()=>toast("Kartlar yüklenemedi. Sayfayı yenile."));
 }
-$("out").onclick=()=>{if(unsub){unsub();unsub=null}cards=[];gk="";aiReset();refreshAI();$("app").classList.add("hide");$("login").classList.remove("hide");if(localMode)show("aLocal");else sayHello()};
+$("out").onclick=()=>{if(unsub){unsub();unsub=null}cards=[];gk="";aiReset();refreshAI();$("app").classList.add("hide");$("login").classList.remove("hide");
+  if(localMode){try{localStorage.removeItem("kd_sess")}catch(e){}lSet("in");show("aLocal")}
+  else if(fbMode){uid=null;$("fbErr").textContent="";show("aFb");fb.au.signOut(fb.auth).catch(()=>{})}
+  else sayHello()};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const inArt=typeof claude!=="undefined";
 function dlg(msg,{input=null,yes="Tamam",no="Vazgeç",copy=null}={}){return new Promise(ok=>{
@@ -676,8 +707,10 @@ async function lAuth(){
     if(p!==$("lp2").value)return E("Şifreler aynı değil.");
     us[u]=sec?await mkHash(u,p):h;try{localStorage.setItem("kd_users",JSON.stringify(us))}catch(e){return E("Kayıt yapılamadı (tarayıcı depolaması kapalı olabilir).")}
   }else{if(!(await chkPw(u,p,us[u],h)))return E("Kullanıcı adı veya şifre hatalı.");if(sec&&us[u]&&!us[u].startsWith("p2$")){us[u]=await mkHash(u,p);try{localStorage.setItem("kd_users",JSON.stringify(us))}catch(e){}}}
-  if(lmode==="up"&&lPhoto)lSavePhoto(u,lPhoto);profile={nick:u,photo:lPhotos()[u]||""};col=localCol(u);$("lp").value="";$("lp2").value="";lPhoto="";$("lPrev").src=MASCOT;enter();
+  if(lmode==="up"&&lPhoto)lSavePhoto(u,lPhoto);profile={nick:u,photo:lPhotos()[u]||""};col=localCol(u);try{localStorage.setItem("kd_sess",u)}catch(e){}$("lp").value="";$("lp2").value="";lPhoto="";$("lPrev").src=MASCOT;enter();
 }
+function lResume(){let u="",us={};try{u=localStorage.getItem("kd_sess")||"";us=JSON.parse(localStorage.getItem("kd_users"))||{}}catch(e){}
+  if(!u||!us[u])return false;profile={nick:u,photo:lPhotos()[u]||""};col=localCol(u);enter();return true}
 $("lgo").onclick=lAuth;["lu","lp","lp2"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")lAuth()}));
 const NOTE0=$("lnote").textContent;
 $("other").onclick=async()=>{if(fbMode){try{await fb.au.signOut(fb.auth)}catch(e){}$("fbErr").textContent="";return show("aFb")}localMode=true;$("lback").classList.remove("hide");$("lnote").textContent="Bu hesaplar sadece bu tarayıcıda saklanır, başka cihazda görünmez.";lSet("in");show("aLocal")};
@@ -752,6 +785,8 @@ function iRender(){const t=IS[ii];$("iT").textContent=t[0];$("iT").classList.tog
 $("start").onclick=()=>{if(ii<IS.length-1){ii++;iRender()}else $("intro").classList.add("out")};
 $("iPrev").onclick=()=>{if(ii){ii--;iRender()}};
 $("iSkip").onclick=()=>$("intro").classList.add("out");
+new MutationObserver(()=>{if($("intro").classList.contains("out"))try{localStorage.setItem("kd_seen","1")}catch(e){}}).observe($("intro"),{attributes:true,attributeFilter:["class"]});
+try{if(localStorage.getItem("kd_seen"))$("intro").classList.add("out")}catch(e){}
 iRender();
 function priceLinks(n,no){const q=encodeURIComponent((n+" "+(no||"")).trim());return{t:"https://www.tcgplayer.com/search/pokemon/product?q="+q+"&view=grid",c:"https://www.cardmarket.com/en/Pokemon/Products/Search?searchString="+q,e:"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent((n+" "+(no||"")+" pokemon card").trim())+"&LH_Sold=1&LH_Complete=1"}}
 function priceLinksHtml0(c){const L=priceLinks(c.name,c.no);return `<div class="plinks">💰 Fiyata bak: <a href="${L.t}" target="_blank" rel="noopener noreferrer">TCGplayer</a> · <a href="${L.c}" target="_blank" rel="noopener noreferrer">Cardmarket</a> · <a href="${L.e}" target="_blank" rel="noopener noreferrer">eBay</a></div>`}
@@ -1100,7 +1135,10 @@ let fb=null,fbMode=false,fbUnsub=null;
 const fbClean=d=>JSON.parse(JSON.stringify(d));
 async function fbLoad(){if(fb)return fb;const B="https://www.gstatic.com/firebasejs/"+FIREBASE_SDK+"/";
   const [A,Au,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
-  const app=A.initializeApp(FIREBASE_CONFIG);fb={au:Au,auth:Au.getAuth(app),fs:F,db:F.getFirestore(app)};return fb}
+  const app=A.initializeApp(FIREBASE_CONFIG);const auth=Au.getAuth(app);
+  try{await Au.setPersistence(auth,Au.browserLocalPersistence)}catch(e){}
+  let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){db=F.getFirestore(app)}
+  fb={au:Au,auth,fs:F,db};Au.getRedirectResult(auth).catch(e=>{$("fbErr").textContent="Giriş yapılamadı ("+String((e&&e.code)||"hata")+")."});return fb}
 function fbCol(u){const F=fb.fs,c=F.collection(fb.db,"users",u,"items");
   return{doc:id=>{const r=F.doc(c,id);return{get:async()=>{const x=await F.getDoc(r);return{exists:x.exists(),data:()=>x.data()}},set:d=>F.setDoc(r,fbClean(d)),delete:()=>F.deleteDoc(r)}},
     onSnapshot(cb,err){return F.onSnapshot(c,x=>cb({metadata:{fromCache:x.metadata.fromCache},docs:x.docs.map(d=>({id:d.id,exists:true,data:()=>d.data()}))}),err)}}}
@@ -1112,7 +1150,7 @@ async function fbBoot(){show("aState");fbMode=true;localMode=false;
     if(!u){if($("app").classList.contains("hide"))show("aFb");return}
     if(!$("app").classList.contains("hide")&&uid===u.uid)return;
     show("aState");uid=u.uid;col=fbCol(uid);
-    try{const p=await col.doc("profile").get();if(p.exists){profile=p.data();sayHello()}else{$("nick").value=String(u.displayName||"").slice(0,24);show("aReg")}}
+    try{const p=await col.doc("profile").get();if(p.exists){profile=p.data();enter()}else{$("nick").value=String(u.displayName||"").slice(0,24);show("aReg")}}
     catch(e){console.error(e);fail("Hesap bilgilerin okunamadı ("+String((e&&e.code)||"hata")+"). Tekrar dene.")}},e=>{console.error(e);show("aFb")})}
 $("fbIn").onclick=async()=>{$("fbErr").textContent="";const P=new fb.au.GoogleAuthProvider();
   try{await fb.au.signInWithPopup(fb.auth,P)}
